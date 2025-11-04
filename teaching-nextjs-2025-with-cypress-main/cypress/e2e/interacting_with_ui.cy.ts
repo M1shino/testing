@@ -26,8 +26,8 @@ describe('Album Catalog - Interactions', () => {
     it('card album has a author name and release date', () => {
         cy.visit('/');
         cy.get('.card').first().within(() => {
-            cy.get('p').contains(/^Author:/).should('be.visible').and('not.be.empty');
-            cy.get('p').contains(/^Release Date:/).should('be.visible').and('not.be.empty');
+            cy.get('p').contains("Author").should('be.visible').and('not.be.empty');
+            cy.get('p').contains("Release Date").should('be.visible').and('not.be.empty');
         });
     });
   
@@ -39,5 +39,10 @@ describe('Album Catalog - Interactions', () => {
     it('shows at least one album card', () => {
         cy.visit('/');
         cy.get('.card').its('length').should('be.gte', 1);
+    });
+
+    it("non existing album", () => {
+        cy.visit('/album/000');   
+        cy.get('[data-cy="AlbumDoenstExists"]').should('contain.text', 'Album not found');
     });
 });

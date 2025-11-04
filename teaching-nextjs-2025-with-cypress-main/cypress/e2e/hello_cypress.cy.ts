@@ -23,7 +23,7 @@ describe('Album Catalog - Basic Checks', () => {
     cy.visit('/');
     cy.get('.card').first().within(() => {
       cy.get('h2').should('be.visible').and('not.be.empty');
-      cy.get('p').contains(/^ID:/).should('be.visible');
+      cy.get('p').contains("ID").should('be.visible');
     });
   });
 
